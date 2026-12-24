@@ -1,5 +1,5 @@
 # Amazon RDS – Database Backup and Recovery
-
+## Region (Mumbai  ap-south-1)
 ## Overview
 
 Amazon Relational Database Service (RDS) provides managed relational databases.
@@ -43,18 +43,69 @@ This project uses MySQL as the database engine and demonstrates database backup 
 
 ## Database Validation
 
-After restoration, connect to the restored RDS instance and execute:
+After creating database, connect to the RDS with your ER2 instance terminal and execute commands:
 
 ```sql
-SHOW DATABASES;
+sudo dnf install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+echo "<h1>AWS Disaster Recovery Project</h1>" | sudo tee /var/www/html/index.html
+sudo mkdir -p /data
+echo "Important company backup data" | sudo tee /data/company.txt
+sudo dnf install mariadb105 -y
+mysql -h database ENDPOINT -P 3306 -u admin -p
 
+OUTPUT
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MySQL connection id is 38
+Server version: 8.4.13 Source distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+ 
+SHOW DATABASES;
+OUTPUT
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+
+CREATE DATABASE drdb;
 USE drdb;
+CREATE TABLE customers (
+    ->     id INT PRIMARY KEY,
+    ->     name VARCHAR(100),
+    ->     email VARCHAR(100)
+    -> );
+    
+Insert Data
+INSERT INTO customers VALUES
+    -> (1, 'Rahul', 'rahul@example.com'),
+    -> (2, 'Amit', 'amit@example.com'),
+    -> (3, 'Priya', 'priya@example.com');
 
 SHOW TABLES;
 
 SELECT * FROM customers;
+
+OUTPUT
+
+MySQL [drdb]> SELECT * FROM customers;
++----+-------+-------------------+
+| id | name  | email             |
++----+-------+-------------------+
+|  1 | Rahul | rahul@example.com |
+|  2 | Amit  | amit@example.com  |
+|  3 | Priya | priya@example.com |
++----+-------+-------------------+
+
 ```
 
 ## Outcome
 
-This implementation demonstrates how database backups can support cross-Region database recovery and business continuity.
+We are performing this verification on our primary database to cross-check the results. After restoring the RDS database, we need to verify whether the restored RDS instance contains all the original data.
