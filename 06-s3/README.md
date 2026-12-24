@@ -46,7 +46,3 @@ S3 provides features such as versioning and lifecycle management that help prote
 ## Outcome
 
 S3 versioning and backup capabilities help protect object data against accidental deletion and unwanted modifications.
-
-## Outcome
-
-S3 versioning and backup capabilities help protect object data against accidental deletion and unwanted modifications.
