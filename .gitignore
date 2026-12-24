@@ -1,0 +1,28 @@
+# AWS credentials and secrets
+.aws/
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Logs
+*.log
+
+# Temporary files
+temp/
+tmp/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
