@@ -31,7 +31,7 @@ It helps organizations implement consistent backup policies and manage recovery 
 11. Configure cross-Region copies.
 12. Test restoration.
 
-## Configuration Details
+## Configuration Details for primary region (Mumbai ap-south-1)
 
 | Component | Details |
 |---|---|
@@ -42,6 +42,19 @@ It helps organizations implement consistent backup policies and manage recovery 
 | Backup Frequency | Daily |
 | Retention Period | 7 days |
 | Copy Destination | Singapore |
+
+## Configuration Details for secondary region (Singapore ap-southeast-1)
+
+| Component | Details |
+|---|---|
+| Primary Region | ap-south-1 |
+| DR Region | ap-southeast-1 |
+| Backup Vault | DR-Secondary-Backup-Vault |
+| Backup Plan | NA |
+| Backup Frequency | Daily |
+| Retention Period | 7 days |
+
+In the secondary Region, we configure backup vaults and generate reports for the restore jobs of the services we want to recover.
 
 ## Backup Strategy
 
