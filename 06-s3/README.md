@@ -34,7 +34,7 @@ S3 provides features such as versioning and lifecycle management that help prote
 | Region | Asia Pacific (Mumbai) ap-south-1 |
 | Versioning | Enabled |
 | Encryption | Server-side encryption with Amazon S3 managed keys (SSE-S3) |
-| Backup | Backup and Versoning |
+| Backup | Versoning and Cross-Region-Replication |
 - AWS Backup Plan: Created and configured successfully.
 - Backup Vault: Created successfully.
 - Backup Selection: Configured for the primary RDS database.
@@ -45,4 +45,4 @@ S3 provides features such as versioning and lifecycle management that help prote
 
 ## Outcome
 
-S3 versioning and backup capabilities help protect object data against accidental deletion and unwanted modifications.
+S3 Versioning and Cross-Region Replication capabilities help protect object data against accidental deletion and to improve data availability, support disaster recovery, and maintain a separate copy of important files in another AWS Region.
