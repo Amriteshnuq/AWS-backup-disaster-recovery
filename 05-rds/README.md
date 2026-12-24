@@ -43,7 +43,7 @@ This project uses MySQL as the database engine and demonstrates database backup 
 
 ## Database Validation
 
-After creating database, connect to the RDS with your ER2 instance terminal and execute commands:
+After creating database, connect to the RDS with your EC2 instance terminal and execute commands:
 
 ```sql
 sudo dnf install httpd -y
