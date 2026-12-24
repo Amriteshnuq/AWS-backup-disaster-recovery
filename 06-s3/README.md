@@ -34,14 +34,14 @@ S3 provides features such as versioning and lifecycle management that help prote
 | Region | Asia Pacific (Mumbai) ap-south-1 |
 | Versioning | Enabled |
 | Encryption | Server-side encryption with Amazon S3 managed keys (SSE-S3) |
-| Backup | 
+| Backup | Backup and Versoning |
 - AWS Backup Plan: Created and configured successfully.
 - Backup Vault: Created successfully.
 - Backup Selection: Configured for the primary RDS database.
 - Backup Job: Completed successfully.
 - Recovery Point: Created and available in the backup vault.
 - Cross-Region Backup: Recovery point copied to the Singapore (ap-southeast-1) region.
-- Restore Test: RDS database successfully restored in Singapore. |
+- Restore Test: RDS database successfully restored in Singapore. 
 
 ## Outcome
 
