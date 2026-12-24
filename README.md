@@ -161,7 +161,7 @@ The project validates the recovery process using actual AWS recovery points.
 
 Cloud Computing | AWS | Linux | Networking | Java
 
-GitHub: [[Add your GitHub profile URL]((https://github.com/Amriteshnuq))]
+GitHub: [https://github.com/Amriteshnuq]
 
 ## Disclaimer
 
