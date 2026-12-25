@@ -750,6 +750,7 @@ Use this checklist to record actual implementation results.
 | RDS Restore | Database becomes Available | Update after testing |
 | Database Verification | Original customer records recovered | Update after testing |
 | S3 Versioning | Older version available | Update after testing |
+| S3 CRR | Replication rule enabled | Successful |
 
 Only mark a test as successful after completing the actual verification.
 
@@ -814,16 +815,14 @@ The following limitations should be understood:
 1. Singapore is not a continuously running production environment.
 2. EC2 and RDS restoration requires manual configuration.
 3. VPC networking is not automatically copied by AWS Backup.
-4. S3 Versioning alone does not provide cross-Region protection.
-5. Application configuration may require additional recovery steps.
-6. Backup and restore operations can incur AWS charges.
-7. The actual RPO and RTO depend on operational conditions.
+4. Application configuration may require additional recovery steps.
+5. Backup and restore operations can incur AWS charges.
+6. The actual RPO and RTO depend on operational conditions.
 
 ## 12. Future Enhancements
 
 The project can be extended with:
 
-- S3 Cross-Region Replication.
 - AWS Backup for S3.
 - AWS Backup Vault Lock.
 - Customer-managed KMS keys.
