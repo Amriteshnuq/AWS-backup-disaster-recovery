@@ -49,17 +49,65 @@ USE drdb;
 SHOW TABLES;
 
 SELECT * FROM customers;
+
+OUTPUT IN SINGAPORE REGION :-
+
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MySQL connection id is 17
+Server version: 8.4.13 Source distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MySQL [(none)]> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| drdb               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.003 sec)
+
+MySQL [(none)]> USE drdb;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MySQL [drdb]> SHOW TABLES;
++----------------+
+| Tables_in_drdb |
++----------------+
+| customers      |
++----------------+
+1 row in set (0.001 sec)
+
+MySQL [drdb]> SELECT * FROM customers;
++----+-------+-------------------+
+| id | name  | email             |
++----+-------+-------------------+
+|  1 | Rahul | rahul@example.com |
+|  2 | Amit  | amit@example.com  |
+|  3 | Priya | priya@example.com |
++----+-------+-------------------+
+3 rows in set (0.004 sec)
+
+WE ARE ABLE TO SEE OUR DATABASE IN SINGAPORE RESTORED RDS DATABASE
+
 ```
 
 ## Recovery Testing Results
 
 | Test | Status |
 |---|---|
-| Cross-Region backup copy | Update actual result |
-| Singapore RDS restoration | Update actual result |
-| Database connectivity | Update actual result |
-| Customer record validation | Update actual result |
-| EC2 restoration | Update actual result |
+| Cross-Region backup copy | Successful–EC2 and RDS recovery points copied Singapore(apsoutheast1). |
+| Singapore RDS restoration | Successful-RDS database restored as recovered-database in Singapore. |
+| Database connectivity | Successful – Connected to the restored MySQL database from the Singapore EC2 instance on port 3306. |
+| Customer record validation | Successful – Verified the original customer records using SELECT * FROM customers;. |
+| EC2 restoration | 	Successful – Restored EC2 instance as DR-Recovery-Server-1 in Singapore. |
 
 ## RPO and RTO
 
