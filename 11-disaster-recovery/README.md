@@ -25,6 +25,7 @@ The primary infrastructure is hosted in Mumbai, while Singapore is used as the d
 | RDS | Original database | Restored database |
 | Backup | Source recovery points | Copied recovery points |
 | EC2 | Primary instance | Restore if required |
+| S3 | Replication of (Mumbai ap-south-1) is ctreated in (Singapore ap-southeast-1) |
 
 ## Recovery Workflow
 
@@ -108,6 +109,7 @@ WE ARE ABLE TO SEE OUR DATABASE IN SINGAPORE RESTORED RDS DATABASE
 | Database connectivity | Successful – Connected to the restored MySQL database from the Singapore EC2 instance on port 3306. |
 | Customer record validation | Successful – Verified the original customer records using SELECT * FROM customers;. |
 | EC2 restoration | 	Successful – Restored EC2 instance as DR-Recovery-Server-1 in Singapore. |
+| S3 | Cross-Region Replication from Mumbai (ap-south-1) to Singapore (ap-southeast-1) configured successfully. Verified that replicated objects are available in the destination S3 bucket. | Successful |
 
 ## RPO and RTO
 
@@ -117,9 +119,6 @@ WE ARE ABLE TO SEE OUR DATABASE IN SINGAPORE RESTORED RDS DATABASE
 
 Actual RPO and RTO should be measured through recovery tests rather than assumed.
 
-## Screenshots
-
-Store evidence of cross-Region copies, restored resources, connection tests and database validation in `screenshots/`.
 
 ## Limitations
 
