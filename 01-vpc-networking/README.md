@@ -15,7 +15,7 @@ In this project, VPC networking provides the foundation for the primary infrastr
 - Configure route tables and subnet associations.
 - Control network traffic.
 
-## Implementation Steps
+## Implementation Steps .
 
 1. Open Amazon VPC Console.
 2. Create a VPC.
